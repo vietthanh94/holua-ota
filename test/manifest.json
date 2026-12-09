@@ -1,4 +1,4 @@
-{"format":2,"pack":"hoalua-app","version":6019,"minApp":6,"files":[
+{"format":2,"pack":"hoalua-app","version":6020,"minApp":6,"files":[
 {"path":"assets/brand/logo-phuoc-loc.png","size":49205,"sha256":"343f0a0710423eaf602aaddbd6faa40ed8ebac6d1e985e17449ed8313728aaeb"},
 {"path":"assets/fire-tiger/puppet/breath.png","size":139655,"sha256":"74e45ec0368b42c6d30c5cfb265884d104b5e873e8f1755365561a839b4f27ca"},
 {"path":"assets/fire-tiger/puppet/char.png","size":680817,"sha256":"ec8726b9a0bbfdc114cdd66b2fcf47b098feed75783344b22c223f517918d433"},
@@ -10,7 +10,7 @@
 {"path":"assets/fire-tiger/tiger.png","size":2869496,"sha256":"46e5ab5c2813b047ad52825a59f84b1467fa5885c480615fd7bd81124a972ab4"},
 {"path":"assets/fire-tiger/tiger_cut.png","size":2317441,"sha256":"21509cd7b5488eb5e0fc0330d5ab32a4ec9e0cc0f8ce79535625f850240a8d40"},
 {"path":"assets/fire-tiger/tiger_cut_820.png","size":674186,"sha256":"0f25fe440cc48100ff8251f90ef34b0f82b62858ba77bdc5d131c13fa07e3bfb"},
-{"path":"assets/sfx/SOURCES.md","size":561,"sha256":"1835b3862ca53114317c0372d6817807f72462e57c7c1d9270ba9487ad8f27aa"},
+{"path":"assets/sfx/SOURCES.md","size":669,"sha256":"e5146a1975927901cddd3c6f5a6864c72adaea3232f4704efcce425fd3a0c56d"},
 {"path":"assets/sfx/tiger_chuff.wav","size":39722,"sha256":"6f00411ddd1a415e3f67d0eb338216d9b0864c3bb8896e22d3bebd0afe655343"},
 {"path":"assets/sfx/tiger_growl.wav","size":36384,"sha256":"5911e36d3c77f1b68b5a726bf6a9306f8b48ddd2cc51492506c1ffe762278476"},
 {"path":"assets/sfx/tiger_growl2.wav","size":128078,"sha256":"752bdd75879b39b5ae173715906d6c0b209b1db086e18e7982ff1924da9298a9"},
@@ -71,7 +71,7 @@
 {"path":"voice/en/greetMorning_1.mp3","size":16220,"sha256":"5139e7c61e0b31638ea6de8696476878e8dc1bf167a9f20e667066092f591811"},
 {"path":"voice/en/greetXmas_0.mp3","size":20540,"sha256":"886b5ff2e8e37f75eadc625df5c53f741ab331c986964b8a09306524274faca3"},
 {"path":"voice/en/greetXmas_1.mp3","size":26300,"sha256":"fc5fac2d3c229e5f719274ac0273cf115f2e135557c2707a048cd9277a10190d"},
-{"path":"voice/en/hoho_0.mp3","size":12476,"sha256":"ec19deb65cf217e4a2fcb904e5f105f7f0fd910014491428c76482d0157344ff"},
+{"path":"voice/en/hoho_0.mp3","size":43628,"sha256":"14d05f5c26712f1065b2e2bba7204e5702555a0748ea45aaa9976c811dd20369"},
 {"path":"voice/en/holy_0.mp3","size":39260,"sha256":"09afb8795b695d4c605b280e8c33f6131bd96f1eb73aac23a39e5198575b95b9"},
 {"path":"voice/en/holy_1.mp3","size":31628,"sha256":"61137a16d810699de3a160049c6df0eecc4360e6c2f21d4ba0b1ff68f755128b"},
 {"path":"voice/en/holy_2.mp3","size":31628,"sha256":"11247b3868c1eafaf0c510ddf5536f9295838f1c3e406e36dc70477956741938"},
@@ -249,7 +249,7 @@
 {"path":"voice/vi/greetMorning_1.mp3","size":17228,"sha256":"4e194901a35f74d7c03ac4bed1b4b7b5f863b5b0744fb04c2b0ba863c5968909"},
 {"path":"voice/vi/greetXmas_0.mp3","size":17660,"sha256":"8c3cac73a0d15f0821c6442050001634fbec96ac3ccf524f6084abc6c95fd5d6"},
 {"path":"voice/vi/greetXmas_1.mp3","size":21116,"sha256":"42098c94fc28036d52e5c5c2e042734463e408872c9272acd3bc3279e76321e4"},
-{"path":"voice/vi/hoho_0.mp3","size":12476,"sha256":"ec19deb65cf217e4a2fcb904e5f105f7f0fd910014491428c76482d0157344ff"},
+{"path":"voice/vi/hoho_0.mp3","size":43628,"sha256":"14d05f5c26712f1065b2e2bba7204e5702555a0748ea45aaa9976c811dd20369"},
 {"path":"voice/vi/holy_0.mp3","size":27740,"sha256":"4315fbc7c44b9e83f45bc53cc4e436395273fbc34b9887d080166630dfc1b283"},
 {"path":"voice/vi/holy_1.mp3","size":29180,"sha256":"27403f75645922d2748af51e92450174bc6590761fcdebb00518fec06ed2fdfd"},
 {"path":"voice/vi/holy_2.mp3","size":26876,"sha256":"cde6129bf4ec9aea9cf04289c93000412eec73920765d203c883a152cf0ef5b5"},
