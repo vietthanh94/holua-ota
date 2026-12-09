@@ -36,6 +36,7 @@ const EYES = [ // lid ellipse cx, cy, rx, ry | iris cx, cy, r
 ];
 const MOUTH = [872, 308];            // where the fire breath leaves the mouth
 const FACE = [392, -40, 600];        // front face square: left, top, size (source px)
+const HAT = [477, -152, 390, 390, 690, 122];   // V1.5.6 Santa hat (assets/xmas/hat.png by Codex): left, top, w, h, brim centre x, y (source px)
 /* bones: name, parent, pivot */
 const BONES = [
   ['root', -1, 560, 560], ['body', 0, 560, 640], ['head', 1, 700, 420], ['jaw', 2, 790, 292],
@@ -178,6 +179,9 @@ void main(){
   if (c.a < 0.01) discard;
   gl_FragColor = c;
 }`;
+const HAT_FS = `
+uniform sampler2D map; uniform float uAlpha; uniform float uBright; varying vec2 vUv;
+void main(){ vec4 c = texture2D(map, vUv); c.rgb *= uBright; c.a *= uAlpha; if (c.a < 0.01) discard; gl_FragColor = c; }`;
 const PT_VS = `
 attribute vec4 pcolor; attribute float psize; uniform float scale; varying vec4 vC;
 void main(){ vC = pcolor; gl_PointSize = psize * scale; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`;
@@ -391,6 +395,24 @@ class Puppet {
       });
       this.face = new THREE.Mesh(g, mat); this.face.frustumCulled = false; this.face.renderOrder = 4; this.face.visible = false;
       this.scene.add(this.face);
+    }
+
+    /* V1.5.6 Christmas: Santa hat on the head bone (Codex picture; shown only in the season, once loaded) */
+    if (window.FT && FT.Xmas && FT.Xmas.HAT) {
+      const [hx, hy, hw, hh] = HAT;
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.BufferAttribute(new Float32Array([hx, -hy, 0, hx + hw, -hy, 0, hx, -hy - hh, 0, hx + hw, -hy - hh, 0]), 3));
+      g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), 2));
+      g.setAttribute('src', new THREE.BufferAttribute(new Float32Array([hx, hy, hx + hw, hy, hx, hy + hh, hx + hw, hy + hh]), 2));
+      g.setIndex([0, 2, 1, 1, 2, 3]);
+      const t = new THREE.TextureLoader().load(FT.Xmas.HAT, () => { this._hatOk = true; });   /* never holds up the tiger */
+      t.flipY = false; t.generateMipmaps = false; t.minFilter = THREE.LinearFilter;   /* no colour space: same as the other art (Codex r4 #1) */
+      const mat = new THREE.ShaderMaterial({
+        uniforms: { map: { value: t }, uAlpha: { value: 1 }, uBright: { value: 1 }, uM: { value: [new THREE.Vector3(1, 0, 0), new THREE.Vector3(0, 1, 0)] } },
+        vertexShader: LAYER_VS, fragmentShader: HAT_FS, side: THREE.DoubleSide, transparent: true, depthWrite: false, depthTest: false
+      });
+      this.hat = new THREE.Mesh(g, mat); this.hat.frustumCulled = false; this.hat.renderOrder = 5; this.hat.visible = false;
+      this.scene.add(this.hat);
     }
 
     /* sleep Z's */
@@ -671,6 +693,15 @@ class Puppet {
       fu.uBright.value = 1 + cl * 0.12;
       this.face.visible = F.v > 0.01;
       this.charMat.uniforms.uHide.value = sstep(0.35, 0.8, F.v);
+      /* the hat rides the same unnarrowed head; tipped back in the side view, nearly upright facing the customer */
+      if (this.hat) {
+        const on = !!(this._hatOk && window.FT && FT.Xmas && FT.Xmas.on());
+        this.hat.visible = on;
+        if (on) {
+          setM(this.hat, mul(mul(this.world[B.body], lh), local(HAT[4], HAT[5], 0, -22 + 24 * fe, -0.24 + 0.2 * fe, 1, 1)));
+          this.hat.material.uniforms.uBright.value = 1 + cl * 0.12;
+        }
+      }
     }
 
     /* shader state */

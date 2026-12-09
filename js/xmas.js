@@ -53,13 +53,40 @@
     saved = null;
   }
 
+
   /* ---------- snow ---------- */
   function reduced() { var r = FT.engine && FT.engine.rig; return !!(r && r.reduced); }
-  function count() { return reduced() ? 32 : 70; }
+  function count() { return reduced() ? 26 : 55; }
+  /* six-armed snowflake pictures, drawn once (Owner 1209: "bông tuyết, không phải chấm nhỏ") */
+  var SPR = 64, sprites = [];
+  function arm(g, len, kind) {
+    g.beginPath(); g.moveTo(0, 0); g.lineTo(0, -len);
+    var b = kind === 0 ? [0.45, 0.72] : kind === 1 ? [0.35, 0.6, 0.82] : [0.55];
+    for (var i = 0; i < b.length; i++) {
+      var y = -len * b[i], w = len * (kind === 2 ? 0.34 : 0.26) * (1 - b[i] * 0.45);
+      g.moveTo(0, y); g.lineTo(-w, y - w * 0.9); g.moveTo(0, y); g.lineTo(w, y - w * 0.9);
+    }
+    g.stroke();
+    if (kind === 2) { g.beginPath(); g.arc(0, -len, 2.2, 0, 6.2832); g.fill(); }
+  }
+  function makeSprites() {
+    for (var k = 0; k < 3; k++) {
+      var c = doc.createElement('canvas'); c.width = c.height = SPR;
+      var g = c.getContext('2d'), h = SPR / 2, len = h - 6;
+      g.translate(h, h); g.lineCap = 'round'; g.fillStyle = '#ffffff';
+      for (var pass = 0; pass < 2; pass++) {                    /* soft blue-white glow, then the crisp line */
+        g.strokeStyle = pass ? '#ffffff' : 'rgba(190,220,255,0.45)'; g.lineWidth = pass ? 2.4 : 6;
+        for (var a = 0; a < 6; a++) { g.save(); g.rotate(a * 1.0472); arm(g, len, k); g.restore(); }
+      }
+      g.beginPath(); g.arc(0, 0, 3.2, 0, 6.2832); g.fill();
+      sprites.push(c);
+    }
+  }
   function flake(top) {
-    var r = 1.8 + Math.random() * 3.2;                       /* bigger flakes fall faster: a little depth */
-    return { x: Math.random() * W, y: top ? -10 - Math.random() * 40 : Math.random() * H, r: r,
-      v: 18 + r * 14 + Math.random() * 12, a: 0.6 + Math.random() * 0.35, ph: Math.random() * 6.28, sw: 8 + Math.random() * 18 };
+    var big = Math.random() < 0.55, r = big ? 9 + Math.random() * 11 : 4 + Math.random() * 3;  /* radius in CSS px; bigger = nearer, faster */
+    return { x: Math.random() * W, y: top ? -20 - Math.random() * 60 : Math.random() * H, r: r, k: (Math.random() * 3) | 0,
+      v: 16 + r * 5 + Math.random() * 12, a: 0.65 + Math.random() * 0.35, ph: Math.random() * 6.28, sw: 8 + Math.random() * 18,
+      rot: Math.random() * 6.28, spin: (Math.random() - 0.5) * 1.2 };
   }
   function resize() {
     if (!canvas) return;
@@ -85,15 +112,20 @@
     while (flakes.length < n) flakes.push(flake(true));
     if (flakes.length > n) flakes.length = n;
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = '#ffffff';
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
-      f.y += f.v * dt; f.ph += dt * 1.3;
-      var x = f.x + Math.sin(f.ph) * f.sw;
-      if (f.y > H + 10) { flakes[i] = flake(true); continue; }
+      f.y += f.v * dt; f.ph += dt * 1.3; f.rot += f.spin * dt;
+      var x = f.x + Math.sin(f.ph) * f.sw, d = f.r * 2;
+      if (f.y > H + 20) { flakes[i] = flake(true); continue; }
       ctx.globalAlpha = f.a;
-      ctx.beginPath(); ctx.arc(x, f.y, f.r, 0, 6.2832); ctx.fill();
+      if (red) ctx.drawImage(sprites[f.k], x - f.r, f.y - f.r, d, d);          /* reduced mode: no spin */
+      else {
+        var c = Math.cos(f.rot) * dpr, sn = Math.sin(f.rot) * dpr;
+        ctx.setTransform(c, sn, -sn, c, x * dpr, f.y * dpr);
+        ctx.drawImage(sprites[f.k], -f.r, -f.r, d, d);
+      }
     }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalAlpha = 1;
     raf = root.requestAnimationFrame(frame);
   }
@@ -112,6 +144,39 @@
     if (canvas) { ctx.clearRect(0, 0, W, H); canvas.style.display = 'none'; }
     flakes.length = 0;
   }
+
+
+  /* ---------- background (V1.5.6b): Christmas night picture drawn by Codex (assets/xmas/bg.jpg, approved by
+   * the Owner), shown behind the tiger in #xmasBg (z 0); one static image, the cheapest thing for the T2 ---------- */
+  var bg = null;
+  function decorOn() {
+    bg = bg || doc.getElementById('xmasBg');
+    if (!bg) return;
+    bg.style.display = '';
+    doc.body.className += /\bxmas\b/.test(doc.body.className) ? '' : ' xmas';
+  }
+  function decorOff() {
+    if (bg) bg.style.display = 'none';
+    doc.body.className = doc.body.className.replace(/\s*\bxmas\b/g, '');
+  }
+
+  /* ---------- "Ho ho ho! Merry Christmas!" (V1.5.7, Owner 2026-12-09: every 15 s, out loud) ----------
+   * Said after 15 s with no line playing, so it never talks over the tiger, a customer's conversation (Talk.quiet:
+   * a touch in the last 20 s, answer chips, a clip), Xin quẻ / Xem mệnh / the intro video (engine.modal), the
+   * open microphone, or a sleeping tiger. Sound Tắt: bubble only (Speech.say handles it). */
+  var HOHO_MS = 15000, hohoT = 0, lastHoho = 0;
+  function hohoTick() {
+    var S = FT.Speech, e = FT.engine, T = FT.Talk;
+    if (!season || doc.hidden || !S || !e || e.modal) return;
+    if (e.sm && e.sm.is && e.sm.is('SLEEP')) return;
+    if (FT.Mic && FT.Mic.active && FT.Mic.active()) return;
+    if (S.busy() || S.since() < HOHO_MS || Date.now() - lastHoho < HOHO_MS) return;
+    if (T && T.quiet && T.quiet()) return;
+    lastHoho = Date.now();
+    S.say('hoho', 0, { prio: 0 });
+  }
+  function hohoOn() { if (!hohoT) { lastHoho = Date.now(); hohoT = setInterval(hohoTick, 1000); } }
+  function hohoOff() { if (hohoT) { clearInterval(hohoT); hohoT = 0; } }
 
   /* ---------- ⚙ menu row ---------- */
   function renderRow() {
@@ -132,8 +197,8 @@
     var now = inSeason();
     if (now === season) return;
     season = now;
-    if (season) { wordsOn(); if (snowOn) start(); }
-    else { wordsOff(); stop(); }
+    if (season) { wordsOn(); decorOn(); hohoOn(); if (snowOn) start(); }
+    else { wordsOff(); decorOff(); hohoOff(); stop(); }
     var e = FT.engine;                                          /* refresh the idle bubble with the season's words */
     if (e && !e.modal && e.sm && e.sm.is('IDLE') && e.greet && !(FT.Talk && FT.Talk.quiet && FT.Talk.quiet())) e.greet();
     renderRow();
@@ -143,6 +208,7 @@
     canvas = doc.getElementById('snow');
     if (!canvas || !canvas.getContext) return;
     ctx = canvas.getContext('2d');
+    makeSprites();
     canvas.style.display = 'none';
     snowOn = load();
     resize();
@@ -166,6 +232,8 @@
     on: function () { return season; },                       /* talk.js: Christmas greeting clips */
     snow: function () { return season && snowOn && !!(raf || wait); },
     setSnow: setSnow,
+    HAT: 'assets/xmas/hat.png',                               /* Codex drawing; puppet.js puts it on the head bone */
+    _hohoTick: hohoTick,
     _inSeason: inSeason
   };
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', boot); else boot();

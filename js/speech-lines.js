@@ -21,6 +21,10 @@
       ['Giáng sinh an lành! Hổ Lửa Phước Lộc chào anh/chị ạ 🎄', 'Merry Christmas! The Phước Lộc Fire Tiger says hello 🎄'],
       ['Tuyết rơi rồi nè! Hổ Lửa chúc anh/chị một mùa Giáng sinh thật ấm áp ❄️', 'Look, it is snowing! The Fire Tiger wishes you a warm Christmas season ❄️']
     ],
+    /* V1.5.7 (Owner 2026-12-09): said by itself after every 15 s of quiet during the season (xmas.js) */
+    hoho: [
+      ['Hô hô hô! Merry Christmas! 🎄', 'Hô hô hô! Merry Christmas! 🎄']   /* Owner 1209: "hô hô hô", same clip in both languages */
+    ],
     /* V1.5.6: "Giáng sinh" / "Noel" / "Christmas" said to the tiger during the season */
     xmasWish: [
       ['Hổ Lửa chúc anh/chị một mùa Giáng sinh bình an, thật ấm áp bên gia đình 🎄', 'The Fire Tiger wishes you a peaceful Christmas, warm and close to your family 🎄'],

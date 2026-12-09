@@ -10,6 +10,7 @@
 </head>
 <body>
 <main id="stage">
+  <div id="xmasBg" style="display:none"></div>
   <canvas id="creature3d"></canvas>
   <canvas id="creature"></canvas>
   <canvas id="sparks"></canvas>
@@ -55,7 +56,7 @@
     <div class="seg" id="menuSnow"><button type="button" data-snow="1" data-i18n="snow.on">Bật</button><button type="button" data-snow="0" data-i18n="snow.off">Tắt</button></div></div>
   <div class="mrow"><span class="mlab" data-i18n="menu.ota">Cập nhật</span>
     <div class="mval"><span id="otaLine"></span><button type="button" id="otaNow" data-i18n="ota.now" style="display:none">Cập nhật ngay</button><small data-i18n="ota.auto">Máy tự kiểm tra khi mở và mỗi 3 giờ.</small></div></div>
-  <div class="mrow"><span class="mlab" data-i18n="menu.version">Phiên bản</span><span class="mval" id="version">V1.5.6</span></div>
+  <div class="mrow"><span class="mlab" data-i18n="menu.version">Phiên bản</span><span class="mval" id="version">V1.5.7</span></div>
 </div>
 <div id="slip"></div>
 <!-- load order matters: OTA boot check first (it counts script errors), utilities, engine last -->
