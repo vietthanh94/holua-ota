@@ -16,6 +16,17 @@
       ['Chào buổi sáng anh/chị! Hổ Lửa Phước Lộc xin chào ạ 🐯', 'Good morning! The Phước Lộc Fire Tiger says hello 🐯'],
       ['Sáng nay anh/chị ghé thăm Hổ Lửa, vui quá đi ạ ☀️', 'It is lovely to see you this morning ☀️']
     ],
+    /* V1.5.6: first touch of a visit during the Christmas season (1–26 Dec, xmas.js) */
+    greetXmas: [
+      ['Giáng sinh an lành! Hổ Lửa Phước Lộc chào anh/chị ạ 🎄', 'Merry Christmas! The Phước Lộc Fire Tiger says hello 🎄'],
+      ['Tuyết rơi rồi nè! Hổ Lửa chúc anh/chị một mùa Giáng sinh thật ấm áp ❄️', 'Look, it is snowing! The Fire Tiger wishes you a warm Christmas season ❄️']
+    ],
+    /* V1.5.6: "Giáng sinh" / "Noel" / "Christmas" said to the tiger during the season */
+    xmasWish: [
+      ['Hổ Lửa chúc anh/chị một mùa Giáng sinh bình an, thật ấm áp bên gia đình 🎄', 'The Fire Tiger wishes you a peaceful Christmas, warm and close to your family 🎄'],
+      ['Giáng sinh này, chúc anh/chị thật nhiều niềm vui và những món quà ý nghĩa 🎁', 'This Christmas, may you have lots of joy and meaningful gifts 🎁'],
+      ['Ngoài trời có tuyết, nhưng Hổ Lửa vẫn giữ ngọn lửa ấm cho anh/chị đó ạ 🔥', 'There is snow outside, but the Fire Tiger keeps a warm flame for you 🔥']
+    ],
     greetDay: [
       ['Chào anh/chị! Hổ Lửa Phước Lộc rất vui được gặp anh/chị ạ 🐯', 'Hello! The Phước Lộc Fire Tiger is so happy to meet you 🐯'],
       ['A, có khách ghé thăm! Hổ Lửa xin chào anh/chị ạ ✨', 'Oh, a visitor! The Fire Tiger says hello ✨']

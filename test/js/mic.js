@@ -42,6 +42,7 @@
     { id: 'aboutShop', w: ['co gi', 'ban gi', 'san pham', 'vong tay', 'vong', 'trang suc', 'tuong', 'da phong thuy', 'cua hang', 'what do you sell', 'products', 'sell', 'bracelet', 'bracelets', 'jewellery', 'jewelry', 'shop', 'store', 'statue'] },
     { id: 'aboutMe', w: ['la ai', 'ten gi', 'ten la gi', 'ban la ai', 'la con gi', 'who are you', 'your name', 'what are you', 'who is'] },
     { id: 'micFine', w: ['tro chuyen', 'noi chuyen', 'chat', 'khoe khong', 'the nao', 'co khoe', 'co vui', 'on khong', 'how are you', 'how are u', 'how is it going', 'how do you do'] },
+    { id: 'xmas', w: ['giang sinh', 'noel', 'no en', 'christmas', 'xmas', 'merry christmas', 'ong gia noel', 'santa'] },
     { id: 'fact', w: ['con ho', 've ho', 'chuyen ve ho', 'loai ho', 'ho an gi', 'tiger fact', 'tiger facts', 'about tigers', 'tigers', 'fun fact'] },
     { id: 'micHello', w: ['xin chao', 'chao', 'alo', 'hello', 'hi', 'hey', 'good morning', 'good afternoon', 'good evening'] },
     { id: 'micThanks', w: ['cam on', 'thank', 'thanks', 'thank you'] },
@@ -114,6 +115,7 @@
     if (SELLING[top] && Talk.holy()) { Talk.speak('micHoly'); return; }
     if (top === 'menh') { Talk.openMenh(); return; }
     if (top === 'que') { if (FT.que) FT.que.open(); return; }
+    if (top === 'xmas') { Talk.speak(FT.Xmas && FT.Xmas.on() ? 'xmasWish' : 'micHello'); return; }   /* V1.5.6 */
     if (top === 'fire' || top === 'fly' || top === 'sleep' || top === 'happy') { Talk.engage(); if (e && e.act) e.act(top); return; }
     Talk.speak(top);
   }
