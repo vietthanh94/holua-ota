@@ -302,7 +302,6 @@
       if (!visit.greeted) {
         visit.greeted = true;
         var h = new Date().getHours(), key = h < 11 ? 'greetMorning' : h < 18 ? 'greetDay' : 'greetEvening';
-        if (FT.Xmas && FT.Xmas.on() && !holy()) key = 'greetXmas';     /* V1.5.6: Christmas season greeting */
         var gn = pickN(key);
         pending = askHowru;                                 /* a language switch during the greeting still asks */
         sfx('chuff'); gesture(['paw', 'look']);
